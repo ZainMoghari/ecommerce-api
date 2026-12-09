@@ -1,0 +1,12 @@
+DirectorySlash Off
+
+RewriteEngine On
+RewriteBase /ecommerce_api/
+
+RewriteRule ^(products|cart|orders|admin|user)$ index.php [QSA,L]
+RewriteRule ^(products|cart|orders|admin|user)/(.+)$ index.php [QSA,L]
+
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [QSA,L]
